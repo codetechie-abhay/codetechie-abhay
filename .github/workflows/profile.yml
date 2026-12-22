@@ -1,0 +1,99 @@
+name: Profile README
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme
+  cancel-in-progress: false
+
+jobs:
+  snake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=github_dark&hide_border=true
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&theme=github_dark&hide_border=true
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch merged PRs to other people's repos
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          gh api -X GET search/issues \
+            -f q="author:$OWNER is:pr is:merged -user:$OWNER" \
+            -f sort=updated -f order=desc -f per_page=10 \
+            --jq '.items[]
+              | (.repository_url | sub(".*/repos/"; "")) as $repo
+              | "- [\(.title)](\(.html_url)) in [\($repo)](https://github.com/\($repo)) (\(.closed_at[:10]))"' > oss.md
+
+      - name: Rewrite OSS block in README
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+
+          body = pathlib.Path("oss.md").read_text(encoding="utf-8").strip()
+          if not body:
+              body = "_First PRs in progress._"
+
+          readme = pathlib.Path("README.md")
+          text = readme.read_text(encoding="utf-8")
+          new = re.sub(
+              r"(<!--OSS:START-->).*?(<!--OSS:END-->)",
+              lambda m: f"{m.group(1)}\n{body}\n{m.group(2)}",
+              text,
+              flags=re.S,
+          )
+          readme.write_text(new, encoding="utf-8")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git add README.md profile/*.svg
+          if git diff --cached --quiet; then
+            echo "README and cards unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh stats cards and open source contributions"
+          git pull --rebase origin main
+          git push origin HEAD:main

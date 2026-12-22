@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="316" viewBox="0 0 860 316" role="img" aria-label="Abhay AI Engineer terminal">
+<style>.ln{opacity:0}@keyframes show0{0%,2%{opacity:0}4%,92%{opacity:1}96%,100%{opacity:0}}.l0{animation:show0 14s linear infinite}@keyframes show1{0%,9%{opacity:0}11%,92%{opacity:1}96%,100%{opacity:0}}.l1{animation:show1 14s linear infinite}@keyframes show2{0%,18%{opacity:0}20%,92%{opacity:1}96%,100%{opacity:0}}.l2{animation:show2 14s linear infinite}@keyframes show3{0%,26%{opacity:0}28%,92%{opacity:1}96%,100%{opacity:0}}.l3{animation:show3 14s linear infinite}@keyframes show4{0%,31%{opacity:0}33%,92%{opacity:1}96%,100%{opacity:0}}.l4{animation:show4 14s linear infinite}@keyframes show5{0%,40%{opacity:0}42%,92%{opacity:1}96%,100%{opacity:0}}.l5{animation:show5 14s linear infinite}@keyframes show6{0%,48%{opacity:0}50%,92%{opacity:1}96%,100%{opacity:0}}.l6{animation:show6 14s linear infinite}@keyframes show7{0%,57%{opacity:0}59%,92%{opacity:1}96%,100%{opacity:0}}.l7{animation:show7 14s linear infinite}@keyframes show8{0%,64%{opacity:0}66%,92%{opacity:1}96%,100%{opacity:0}}.l8{animation:show8 14s linear infinite}@keyframes blink{0%,50%{opacity:1}50.01%,100%{opacity:0}}.blink{animation:blink 1s step-end infinite}@media (prefers-reduced-motion: reduce){.ln{animation:none!important;opacity:1!important}}</style>
+<rect x="0.5" y="0.5" width="859" height="315" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+<path d="M0.5 10.5a10 10 0 0 1 10-10h839a10 10 0 0 1 10 10v26h-859z" fill="#eaeef2" stroke="#d0d7de"/>
+<circle cx="22" cy="19" r="6" fill="#ff5f57"/><circle cx="42" cy="19" r="6" fill="#febc2e"/><circle cx="62" cy="19" r="6" fill="#28c840"/>
+<text x="430" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="13" fill="#57606a">abhay@github: ~</text>
+<rect x="748" y="13" width="10" height="10" rx="2" fill="#9be9a8"/>
+<rect x="761" y="13" width="10" height="10" rx="2" fill="#40c463"/>
+<rect x="774" y="13" width="10" height="10" rx="2" fill="#ebedf0"/>
+<rect x="787" y="13" width="10" height="10" rx="2" fill="#30a14e"/>
+<rect x="800" y="13" width="10" height="10" rx="2" fill="#216e39"/>
+<rect x="813" y="13" width="10" height="10" rx="2" fill="#40c463"/>
+<rect x="826" y="13" width="10" height="10" rx="2" fill="#9be9a8"/>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="15">
+  <g class="ln l0"><text x="28" y="74" fill="#1a7f37" font-weight="700">$</text><text x="46" y="74" fill="#24292f">whoami</text></g>
+  <text class="ln l1" x="28" y="99" fill="#24292f">abhay (0xA13H4Y) — AI Engineer (LLMs, CV, Embodied AI)</text>
+  <g class="ln l2"><text x="28" y="128" fill="#1a7f37" font-weight="700">$</text><text x="46" y="128" fill="#24292f">cat stack.txt</text></g>
+  <text class="ln l3" x="28" y="153" fill="#24292f">Python · C++ · JavaScript · Node.js · React · Ollama (Local LLMs)</text>
+  <text class="ln l4" x="28" y="177" fill="#57606a">ROS 2 Humble · Gazebo · Nav2 · OpenCV · NLP · Machine Learning</text>
+  <g class="ln l5"><text x="28" y="206" fill="#1a7f37" font-weight="700">$</text><text x="46" y="206" fill="#24292f">ls projects/</text></g>
+  <text class="ln l6" x="28" y="231" fill="#24292f">SLAM-ROS2  0xA13H4Y  nlp_tb3  ML-Explorer  GestureDraw  SalesForecast</text>
+  <g class="ln l7"><text x="28" y="260" fill="#1a7f37" font-weight="700">$</text><text x="46" y="260" fill="#24292f">status</text></g>
+  <text class="ln l8" x="28" y="285" fill="#24292f">building offline LLM &amp; autonomous ROS 2 robotics systems <tspan class="blink" fill="#1a7f37">▌</tspan></text>
+</g>
+</svg>
